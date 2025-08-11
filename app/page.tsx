@@ -12,6 +12,7 @@ export default function Home() {
     message: '',
     variant: 'success',
   });
+  const [isWhitepaperOpen, setIsWhitepaperOpen] = useState(false);
 
   const showToast = (message: string, variant: 'success' | 'error' = 'success') => {
     setCopyToast({ visible: true, message, variant });
@@ -30,8 +31,7 @@ export default function Home() {
   };
 
   const handleWhitepaperClick = () => {
-    // Placeholder - will add link later
-    console.log('Whitepaper clicked');
+    setIsWhitepaperOpen(true);
   };
 
   const handleCopyCA = async () => {
@@ -261,13 +261,9 @@ export default function Home() {
                 <div className="community-icon">
                   <i className="fab fa-twitter"></i>
                 </div>
-                <h3 className="community-heading">1K+ Members and Growing!</h3>
-                <p className="community-description">Join our vibrant Twitter community to stay updated on the latest 1K Club news, updates, and connect with fellow time travelers.</p>
+                <h3 className="community-heading">Join the 1K Community</h3>
+                <p className="community-description">Follow us on X for project updates, announcements, and community discussions.</p>
                 <div className="community-stats">
-                  <div className="stat-item">
-                    <span className="stat-number">1K+</span>
-                    <span className="stat-label">Members</span>
-                  </div>
                   <div className="stat-item">
                     <span className="stat-number">24/7</span>
                     <span className="stat-label">Support</span>
@@ -285,55 +281,46 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Total Locked Supply Section (moved up) */}
+        {/* Total Amount Burned Section (replaces locked supply) */}
         <section id="locked-supply" className="locked-supply">
           <div className="section-content">
-            <h2 className="section-title">Total Locked Supply</h2>
+            <h2 className="section-title">Total Amount Burned</h2>
             <div className="locked-supply-content">
-              <a href={`https://app.streamflow.finance/token-dashboard/solana/mainnet/GRubKRCLHRnKpZSkLxgRAB16YS1EkNqtqrLgnKQmbunt?type=lock`} target="_blank" className="locked-supply-link">
-                <div className="locked-supply-card reveal-on-scroll">
-                  <div className="locked-supply-header">
-                    <div className="locked-supply-icon">
-                      <i className="fas fa-lock"></i>
-                    </div>
-                    <div className="locked-supply-title">
-                      <h3>Treasury Vault Security</h3>
-                      <p>Forever locked, forever growing</p>
-                    </div>
+              <div className="locked-supply-card reveal-on-scroll">
+                <div className="locked-supply-header">
+                  <div className="locked-supply-icon">
+                    <i className="fas fa-fire"></i>
                   </div>
-                  
-                  <div className="locked-supply-value-container">
-                    <p className="locked-supply-label">Current Locked Supply:</p>
-                    <p className="locked-supply-amount"><strong id="locked-supply-value">Loading…</strong></p>
-                    <p className="vault-balance-line">Vault Balance: <span id="vault-balance">—</span> 1K</p>
-                    <p className="locked-supply-highlight">A remarkable achievement in token security!</p>
+                  <div className="locked-supply-title">
+                    <h3>Total Burned</h3>
+                    <p>Initial deflationary burn at launch</p>
                   </div>
-                  
-                  <div className="locked-supply-benefits">
-                    <div className="benefit-item">
-                      <i className="fas fa-shield-alt"></i>
-                      <span>Enhanced Security</span>
-                    </div>
-                    <div className="benefit-item">
-                      <i className="fas fa-chart-line"></i>
-                      <span>Increased Value</span>
-                    </div>
-                    <div className="benefit-item">
-                      <i className="fas fa-fire"></i>
-                      <span>Reduced Supply</span>
-                    </div>
-                  </div>
-                  
-                  <p className="locked-supply-description">Tokens permanently locked in the Treasury Vault</p>
-                  
-                  <div className="locked-supply-note">
-                    <i className="fas fa-info-circle"></i>
-                    <p>Every transaction contributes to our locked supply, automatically strengthening the floor price.</p>
-                  </div>
-                  
-                  <div className="view-details">View Detailed Analytics <i className="fas fa-external-link-alt"></i></div>
                 </div>
-              </a>
+
+                <div className="locked-supply-value-container">
+                  <p className="locked-supply-label">Cumulative Burned:</p>
+                  <p className="locked-supply-amount"><strong>400,000</strong> 1K</p>
+                  <p className="vault-balance-line">Supply reduced from 1,000,000 to 600,000</p>
+                  <p className="locked-supply-highlight">40% initial burn executed</p>
+                </div>
+
+                <div className="locked-supply-benefits">
+                  <div className="benefit-item">
+                    <i className="fas fa-fire"></i>
+                    <span>Deflationary</span>
+                  </div>
+                  <div className="benefit-item">
+                    <i className="fas fa-balance-scale"></i>
+                    <span>Reduced Supply</span>
+                  </div>
+                  <div className="benefit-item">
+                    <i className="fas fa-chart-line"></i>
+                    <span>Value Focus</span>
+                  </div>
+                </div>
+
+                <p className="locked-supply-description">Transparent burn mechanism aligned with 1K tokenomics.</p>
+              </div>
             </div>
           </div>
         </section>
@@ -352,39 +339,31 @@ export default function Home() {
           </div>
         </section>
 
-        {/* About Section */}
-        <section className="content-section about-section">
-          <div className="section-content">
-            <h2 className="section-title">About</h2>
-            <div className="section-body">
-              <div className="about-content reveal-on-scroll">
-                <div className="about-text">
-                  <h3 className="about-subtitle">The 1K Club Experience</h3>
-                  <p className="about-description">
-                    Step through the TVA Time Door and join a real community with proven results. Our experienced team 
-                    has built a stable foundation with committed investors and strategic partnerships, ensuring zero chance 
-                    of instant collapse. We've already proven our capabilities by taking Squeeze 1.0 to 1.6 million.
-                  </p>
-                </div>
-                <div className="about-features">
-                  <div className="feature-item">
-                    <h4 className="feature-title">Real Community</h4>
-                    <p className="feature-description">Genuine community backing with 25 committed long-term investors</p>
-                  </div>
-                  <div className="feature-item">
-                    <h4 className="feature-title">Proven Success</h4>
-                    <p className="feature-description">Team achieved 1.6M with Squeeze 1.0 using revolutionary efficiency</p>
-                  </div>
-                  <div className="feature-item">
-                    <h4 className="feature-title">Strategic Stability</h4>
-                    <p className="feature-description">Partnership with #3 global launchpad ensures sustained growth</p>
-                  </div>
-                </div>
-              </div>
+      </main>
+
+      {/* Whitepaper Modal */}
+      {isWhitepaperOpen && (
+        <div className="modal-overlay" role="dialog" aria-modal="true" onClick={() => setIsWhitepaperOpen(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3 className="modal-title">1K Whitepaper Snapshot</h3>
+              <button className="modal-close" aria-label="Close" onClick={() => setIsWhitepaperOpen(false)}>
+                <i className="fas fa-times"></i>
+              </button>
+            </div>
+            <div className="modal-content">
+              <p><strong>$1K isn’t just another burn token — it’s every burn token you’ve ever seen, on steroids.</strong> Every top-tier launchpad token to date has bowed to two unbreakable rules: start with 10 million+ supply and give just a 0.15–1% fee back to creators.</p>
+              <p><strong>Not us. Not this time.</strong> Partnering with @buntfun, we shatter both.</p>
+              <p><strong>We’re rewriting the script.</strong> With just 1 million tokens in total supply, we’ll be 1000x scarcer than the norm. $1K will move into cents, even tens-of-cents, on day one. This signals our token’s premium value and sparks FOMO immediately.</p>
+              <p>We’re also implementing a <strong>5% transaction tax</strong>: initially 80% will go towards <strong>burns</strong> and 20% to <strong>marketing</strong>. Just after launch, we’re buying and burning <strong>18 SOL</strong> worth of tokens, wiping ~<strong>40%</strong> of the supply instantly, leaving only <strong>600,000</strong> tokens in circulation. This supply destruction will only compound as tokens continue to vanish with every transaction.</p>
+              <p>Since the creator rewards are <strong>flexible</strong> — once <strong>$100,000</strong> is secured for marketing, the remaining 20% will be reallocated to <strong>increase the burn rate</strong> and further strengthen the liquidity pool, enhancing stability and ensuring a safer investment.</p>
+              <p>If we were to hit <strong>$10 million</strong> in trading volume on day 1, <strong>$400,000</strong> worth of tokens will be destroyed, hitting our marketing goal immediately, providing $1K with the momentum it needs to thrive.</p>
+              <p><strong>Our vision is clear:</strong> while most memecoins pray to even touch a penny, we’re gunning for <strong>$1,000+ per token</strong>. Scarcity will rise, demand will compound, and $1K will become the most extreme supply shock event in memecoin history. This is the crypto equivalent of the GameStop short squeeze.</p>
+              <p><em>This is not a pump. This is not a trend. This is the $1K Token.</em></p>
             </div>
           </div>
-        </section>
-      </main>
+        </div>
+      )}
     </>
   );
 }
