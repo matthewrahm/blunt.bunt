@@ -23,3 +23,4 @@ You can use [Vercel](https://vercel.com/) or your server provider of choice to h
 > [!NOTE]
 > If you're deploying to a subdirectory (like `example.com/app/`), you might need to change the `wasmPath` prop in `page.tsx` accordingly.
 
+# coin
