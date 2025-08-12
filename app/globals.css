@@ -190,6 +190,14 @@ body {
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
+.tiktok-nav-button .button-icon {
+  color: #ffffff;
+}
+
+.tiktok-nav-button:hover .button-icon {
+  color: #00d4ff;
+}
+
 .nav-button:hover .button-icon,
 .community-nav-button:hover .button-icon {
   color: #00d4ff;
@@ -1116,6 +1124,111 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
   font-size: 20px;
 }
 
+/* ===== TikTok Section ===== */
+.tiktok {
+  padding: calc(var(--space-2xl) - 0.5rem) 0;
+  background: #000;
+  position: relative;
+  overflow: visible;
+}
+
+.tiktok-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.tiktok-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 48px;
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px dashed #00d4ff;
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 16px;
+}
+
+.tiktok-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 212, 255, 0.25);
+}
+
+.tiktok-icon {
+  width: 100px;
+  height: 100px;
+  background: #00d4ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+}
+
+.tiktok-icon i {
+  font-size: 48px;
+  color: #000000;
+}
+
+.tiktok-heading {
+  font-size: 24px;
+  color: #ffffff;
+  margin-bottom: 16px;
+  font-weight: 700;
+  font-family: 'Fredoka One', cursive;
+}
+
+.tiktok-description {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 80%;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+}
+
+.tiktok-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.tiktok-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #00d4ff;
+  color: #000000;
+  padding: 16px 32px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 212, 255, 0.3);
+  margin-top: 16px;
+  font-family: 'Fredoka One', cursive;
+}
+
+.tiktok-cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 212, 255, 0.4);
+  background-color: #00e6ff;
+  color: #000000;
+}
+
+@media (max-width: 768px) {
+  .tiktok-card {
+    padding: 28px 18px;
+    margin: 0 12px;
+  }
+}
+
 /* Mobile responsiveness for new sections */
 @media (max-width: 768px) {
   .market-card {
@@ -1235,6 +1348,9 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
   }
   
   .twitter-button .button-icon {
+    font-size: 14px;
+  }
+  .tiktok-nav-button .button-icon {
     font-size: 14px;
   }
   

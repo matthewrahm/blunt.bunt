@@ -23,6 +23,15 @@ export default function Home() {
     }, 1800);
   };
 
+  const handleTikTokNavClick = () => {
+    const tiktokSection = document.getElementById('tiktok');
+    if (tiktokSection) {
+      tiktokSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.open('https://www.tiktok.com/@1kclubsol', '_blank');
+    }
+  };
+
   const handleTwitterClick = () => {
     window.open('https://x.com/1KClubSol', '_blank');
   };
@@ -130,6 +139,9 @@ export default function Home() {
           
           {/* Navigation Buttons */}
           <div className="nav-buttons">
+            <button className="nav-button tiktok-nav-button" aria-label="TikTok" onClick={handleTikTokNavClick}>
+              <i className="fab fa-tiktok button-icon" aria-hidden="true"></i>
+            </button>
             <button className="nav-button twitter-button" aria-label="Twitter" onClick={handleTwitterClick}>
               <i className="fab fa-twitter button-icon" aria-hidden="true"></i>
             </button>
@@ -298,6 +310,35 @@ export default function Home() {
                 </div>
                 <a href="https://x.com/i/communities/1955007977682805095/" target="_blank" className="community-button">
                   <i className="fab fa-twitter"></i> Join Our Twitter Community
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* TikTok Section */}
+        <section id="tiktok" className="tiktok">
+          <div className="section-content">
+            <h2 className="section-title">TikTok</h2>
+            <div className="tiktok-content">
+              <div className="tiktok-card reveal-on-scroll">
+                <div className="tiktok-icon" aria-hidden="true">
+                  <i className="fab fa-tiktok"></i>
+                </div>
+                <h3 className="tiktok-heading">Follow 1K on TikTok</h3>
+                <p className="tiktok-description">Catch short clips, highlights, and updates. Support the movement by following our official TikTok.</p>
+                <div className="tiktok-stats">
+                  <div className="stat-item">
+                    <span className="stat-number">Daily</span>
+                    <span className="stat-label">Clips</span>
+                  </div>
+                  <div className="stat-item">
+                    <span className="stat-number">Short</span>
+                    <span className="stat-label">Updates</span>
+                  </div>
+                </div>
+                <a href="https://www.tiktok.com/@1kclubsol" target="_blank" className="tiktok-cta-button" rel="noopener noreferrer">
+                  <i className="fab fa-tiktok"></i> Follow on TikTok
                 </a>
               </div>
             </div>
