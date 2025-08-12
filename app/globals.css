@@ -383,6 +383,13 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
   flex-wrap: wrap;
 }
 
+/* Add top offset to avoid overlap with model on desktop */
+@media (min-width: 1024px) {
+  .hero-action-buttons {
+    bottom: 48px;
+  }
+}
+
 /* Theme-Matching Action Buttons */
 .ca-button, .buy-button {
   font-family: 'Fredoka One', 'Comic Sans MS', cursive;
@@ -526,7 +533,7 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
   padding: calc(var(--space-2xl) - 0.5rem) 0;
   background: #000;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .market-content {
@@ -736,7 +743,7 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
   padding: calc(var(--space-2xl) - 0.25rem) 0;
   background: #000;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .locked-supply-content {
@@ -974,7 +981,7 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
   padding: calc(var(--space-2xl) - 0.5rem) 0;
   background: #000;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .community-content {
@@ -994,6 +1001,14 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin: 0 16px;
+}
+
+@media (max-width: 768px) {
+  .community-card {
+    padding: 28px 18px;
+    margin: 0 12px;
+  }
 }
 
 .community-card:hover {
@@ -1099,8 +1114,8 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
 /* Mobile responsiveness for new sections */
 @media (max-width: 768px) {
   .market-card {
-    padding: 24px;
-    margin: 0 8px;
+    padding: 24px 16px;
+    margin: 0 12px;
   }
   
   .market-row {
@@ -1341,10 +1356,10 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
 /* Spline iframe embed should fill hero */
 .spline-embed {
   position: absolute;
-  width: 130vw;
-  height: 130vh;
-  left: -15vw;
-  top: -15vh;
+  width: 120vw;
+  height: 120vh;
+  left: -10vw;
+  top: -10vh;
 }
 
 .spline-embed iframe {
