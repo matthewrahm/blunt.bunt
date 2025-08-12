@@ -84,12 +84,12 @@ document.addEventListener("DOMContentLoaded", function() {
             if (marketNoteEl) marketNoteEl.textContent = 'Token address not set';
             return;
         }
-        const directUrl = DEXSCREENER_URL;
-        const proxyUrl = `https://cors.isomorphic-git.org/${encodeURIComponent(directUrl)}`;
+        const directUrl = `/api/price?token=${encodeURIComponent(TOKEN)}`;
+        const proxyUrl = directUrl; // serverless proxy removes need for external CORS proxy
         
         try {
-            // Try direct first
-            const res = await fetch(directUrl, { mode: "cors" });
+            // Call server-side proxy (avoids browser CORS)
+            const res = await fetch(directUrl, { cache: 'no-store' });
             if (!res.ok) throw new Error("Price API error");
             const data = await res.json();
             
@@ -136,12 +136,10 @@ document.addEventListener("DOMContentLoaded", function() {
             if (priceEl) priceEl.textContent = "N/A";
             
         } catch (err) {
-            console.warn("Direct fetch failed, retrying via proxy…", err);
+            console.warn("Primary fetch failed, retrying…", err);
             
             try {
-                const res2 = await fetch(proxyUrl, { 
-                    headers: { "x-requested-with": "1k-club-site" }
-                });
+                const res2 = await fetch(proxyUrl, { cache: 'no-store' });
                 if (!res2.ok) throw new Error("Proxy request failed");
                 const data2 = await res2.json();
                 

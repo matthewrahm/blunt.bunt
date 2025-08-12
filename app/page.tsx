@@ -13,6 +13,7 @@ export default function Home() {
     variant: 'success',
   });
   const [isWhitepaperOpen, setIsWhitepaperOpen] = useState(false);
+  const [supplyInfo, setSupplyInfo] = useState<{ currentSupply?: number; burned?: number; error?: string } | null>(null);
 
   const showToast = (message: string, variant: 'success' | 'error' = 'success') => {
     setCopyToast({ visible: true, message, variant });
@@ -79,6 +80,26 @@ export default function Home() {
     );
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
+  }, []);
+
+  // Fetch supply from API and compute burned relative to 1,000,000 initial
+  useEffect(() => {
+    const mint = CONTRACT_ADDRESS;
+    if (!mint) return;
+    const controller = new AbortController();
+    fetch(`/api/supply?mint=${encodeURIComponent(mint)}`, { signal: controller.signal })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.currentSupply != null) {
+          const initial = 1_000_000;
+          const burned = Math.max(0, initial - Number(d.currentSupply));
+          setSupplyInfo({ currentSupply: Number(d.currentSupply), burned });
+        } else if (d?.error) {
+          setSupplyInfo({ error: d.error });
+        }
+      })
+      .catch((e) => setSupplyInfo({ error: String(e?.message || e) }));
+    return () => controller.abort();
   }, []);
 
   return (
@@ -299,8 +320,12 @@ export default function Home() {
 
                 <div className="locked-supply-value-container">
                   <p className="locked-supply-label">Cumulative Burned:</p>
-                  <p className="locked-supply-amount"><strong>400,000</strong> 1K</p>
-                  <p className="vault-balance-line">Supply reduced from 1,000,000 to 600,000</p>
+                  <p className="locked-supply-amount">
+                    <strong>{supplyInfo?.burned != null ? supplyInfo.burned.toLocaleString() : '400,000'}</strong> 1K
+                  </p>
+                  <p className="vault-balance-line">
+                    Supply {supplyInfo?.currentSupply != null ? `currently ${supplyInfo.currentSupply.toLocaleString()}` : 'reduced from 1,000,000 to 600,000'}
+                  </p>
                   <p className="locked-supply-highlight">40% initial burn executed</p>
                 </div>
 
