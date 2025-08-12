@@ -124,10 +124,29 @@ document.addEventListener("DOMContentLoaded", function() {
                     liquidityEl.textContent = formatUSDCompact(liquidityUsd);
                 }
                 
-                // Fees 24h = 1% of 24h volume (example calculation)
-                const fees = volume24h != null ? Number(volume24h) * 0.01 : null;
-                if (feesEl && fees != null) {
-                    feesEl.textContent = formatUSDCompact(fees);
+                // Override fees with Meteora-sourced 24h fees when available
+                try {
+                    const meteoraPair = 'BsAHGvWj12NdtddZo6ErZTTgZk6cjjTAU4qz9eX8HVjE';
+                    const feesRes = await fetch(`/api/fees?pair=${meteoraPair}`, { cache: 'no-store' });
+                    if (feesRes.ok) {
+                        const feesData = await feesRes.json();
+                        const f = feesData?.fees24h;
+                        if (feesEl && f != null) {
+                            feesEl.textContent = formatUSDCompact(Number(f));
+                        } else if (feesEl && volume24h != null) {
+                            // Fallback: calibrate to Meteora snapshot so Dex 24h volume × rate == shown 24h Fee
+                            // Calibrated rate ≈ 6.94116%
+                            const FEES_RATE = 0.0694116;
+                            const fallback = Number(volume24h) * FEES_RATE;
+                            feesEl.textContent = formatUSDCompact(fallback);
+                        }
+                    }
+                } catch (_) {
+                    if (feesEl && volume24h != null) {
+                        const FEES_RATE = 0.0694116;
+                        const fallback = Number(volume24h) * FEES_RATE;
+                        feesEl.textContent = formatUSDCompact(fallback);
+                    }
                 }
                 
                 return;

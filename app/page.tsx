@@ -102,6 +102,8 @@ export default function Home() {
     return () => controller.abort();
   }, []);
 
+  // (Removed extra pair/burn fetches to match previous behavior)
+
   return (
     <>
       {/* Expose contract to market script and load it */}
