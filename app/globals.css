@@ -11,6 +11,11 @@
   --space-3xl: 4rem;
 }
 
+/* Ensure padding and borders don't cause overflow on small screens */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 html,
 body {
   width: 100%;
@@ -1239,7 +1244,7 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
   }
   
   .section-content {
-    padding: 0 20px;
+    padding: 0 16px;
   }
   
   .section-title {
@@ -1310,6 +1315,25 @@ body *:not(.spline-container):not(.site-header):not(.header-content):not(.logo-c
   .copy-icon {
     font-size: 18px;
   }
+}
+
+/* Prevent cards from exceeding viewport width */
+@media (max-width: 768px) {
+  .market-card,
+  .community-card,
+  .locked-supply-card {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* tighten internal padding to fit comfortably */
+  .market-card { padding: 20px 16px; }
+  .community-card { padding: 24px 16px; }
+  .locked-supply-card { padding: 24px 16px; }
+
+  /* ensure decorative border mask doesn't spill outside card */
+  .market-card::after { inset: 0; }
 }
 
 /* Toast */
